@@ -1,0 +1,81 @@
+# Loon configuration (sanitized for public backup)
+# Replace all YOUR_* placeholders with your own values before use.
+# Do not commit real nodes, subscription URLs, tokens, passwords, or MITM certificates.
+
+[General]
+ip-mode = v4-only
+ipv6-vif = off
+dns-server = system
+sni-sniffing = true
+disable-stun = true
+dns-reject-mode = LoopbackIP
+domain-reject-mode = DNS
+udp-fallback-mode = REJECT
+wifi-access-http-port = 7222
+wifi-access-socks5-port = 7221
+allow-wifi-access = false
+interface-mode = auto
+test-timeout = 5
+disconnect-on-policy-change = false
+internet-test-url = http://connectivitycheck.platform.hicloud.com/generate_204
+proxy-test-url = http://www.gstatic.com/generate_204
+resource-parser = https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+geoip-url = https://geodata.kelee.one/Country-Masaiki.mmdb
+ipasn-url = https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb
+skip-proxy = 127.0.0.1, localhost, *.local, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12
+bypass-tun = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 255.255.255.255/32
+
+[Proxy]
+Tailscale = tailscale, example.com, 1080, allow-inbound=true, hostname=example.ts.net
+
+[Remote Proxy]
+sub = https://example.com/subscription?token=YOUR_TOKEN,udp=true,block-quic=true,fast-open=default,vmess-aead=default,skip-cert-verify=true,enabled=true,flexible-sni=false
+
+[Remote Filter]
+CF优选节点 = NameRegex, FilterKey = "^(?=.*((?i)优选域名|CF优选|Cloudflare)).*$"
+德国节点 = NameRegex, FilterKey = "^.*DE-.*$"
+日本节点 = NameRegex, FilterKey = "^.*JP-.*$"
+
+[Proxy Group]
+Emby = select,德国,日本,CF优选,DIRECT
+CF优选 = select,CF优选节点
+日本 = select,日本节点
+德国 = select,德国节点
+香港手动策略 = select,全球手动策略,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+全球手动策略 = select,德国,日本,CF优选,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+
+[Rule]
+DOMAIN-KEYWORD, YOUR_KEYWORD, Emby
+IP-CIDR, 192.168.0.0/16, Tailscale
+FINAL,全球手动策略
+
+[Remote Rule]
+https://kelee.one/Tool/Loon/Lsr/TikTok.lsr, policy=全球手动策略, tag=TikTok, enabled=true
+https://kelee.one/Tool/Loon/Lsr/AI.lsr, policy=全球手动策略, tag=AI, enabled=true
+https://kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr, policy=全球手动策略, tag=Speedtest Intl, enabled=true
+https://rule.kelee.one/Loon/Netflix.lsr, policy=全球手动策略, tag=Netflix, enabled=true
+https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr, policy=DIRECT, tag=LAN, enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
+
+[Host]
+
+[Rewrite]
+
+[Script]
+
+[Plugin]
+https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=香港手动策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx, policy=DIRECT, enabled=false
+https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=香港手动策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=香港手动策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=香港手动策略, enabled=true
+
+[Mitm]
+hostname = example.com
+ca-p12 = YOUR_CA_P12_BASE64
+ca-passphrase = YOUR_CA_PASSPHRASE
+skip-server-cert-verify = false
