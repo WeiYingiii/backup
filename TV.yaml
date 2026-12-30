@@ -1,77 +1,63 @@
-# FlClash / Concord：国内直连，其余代理
-# 已内置用户提供的 VLESS Reality 节点，无需填写订阅链接。
-# 文件包含节点访问凭证，请勿公开分享。
-# 在 FlClash 中使用规则模式，并按平台开启系统代理或 TUN。
-
 mixed-port: 7890
 allow-lan: false
-mode: rule
-log-level: info
+mode: "rule"
+log-level: "info"
 ipv6: false
-
 profile:
   store-selected: true
-
 proxies:
-  - name: DE-vtr-e7vhe2tm
-    type: vless
-    server: de.148918.xyz
+  - name: "DE-vtr-e7vhe2tm"
+    type: "vless"
+    server: "de.148918.xyz"
     port: 40000
-    uuid: 798147a5-5329-416c-adfa-e258cfd7e2e0
-    network: tcp
+    uuid: "798147a5-5329-416c-adfa-e258cfd7e2e0"
+    network: "tcp"
     tls: true
-    servername: tesla.com
-    client-fingerprint: chrome
+    servername: "tesla.com"
+    client-fingerprint: "chrome"
     reality-opts:
       public-key: "kQB83l-j0kGy-v94nXQQeYdP9MkfatkVUjAquHqa8S8"
       short-id: "508f1c225c"
-
 proxy-groups:
-  - name: PROXY
-    type: select
+  - name: "PROXY"
+    type: "select"
     proxies:
-      - DE-vtr-e7vhe2tm
-
-# 当前 Concord 内核使用 mmdb / metadb，不依赖 geox-url.geoip。
+      - "DE-vtr-e7vhe2tm"
 geo-auto-update: true
 geo-update-interval: 24
 geox-url:
-  mmdb: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb
-  geosite: https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
-
+  mmdb: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb"
+  geosite: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat"
 dns:
   enable: true
   ipv6: false
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
+  enhanced-mode: "fake-ip"
+  fake-ip-range: "198.18.0.1/16"
   fake-ip-filter:
     - "*.lan"
     - "*.local"
     - "localhost"
   default-nameserver:
-    - 223.5.5.5
-    - 119.29.29.29
+    - "223.5.5.5"
+    - "119.29.29.29"
   proxy-server-nameserver:
-    - https://223.5.5.5/dns-query
-    - https://doh.pub/dns-query
+    - "https://223.5.5.5/dns-query"
+    - "https://doh.pub/dns-query"
   nameserver:
     - "https://1.1.1.1/dns-query#PROXY"
     - "https://8.8.8.8/dns-query#PROXY"
   nameserver-policy:
-    "geosite:cn,private":
-      - https://223.5.5.5/dns-query
-      - https://doh.pub/dns-query
-
+    geosite:cn,private:
+      - "https://223.5.5.5/dns-query"
+      - "https://doh.pub/dns-query"
 rules:
-  # 本机与局域网优先直连。
-  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
-  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
-  - GEOSITE,private,DIRECT
-  # 中国域名、中国 IP 直连，其他流量交给 PROXY。
-  - GEOSITE,cn,DIRECT
-  - GEOIP,CN,DIRECT
-  - MATCH,PROXY
+  - "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve"
+  - "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve"
+  - "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve"
+  - "IP-CIDR,169.254.0.0/16,DIRECT,no-resolve"
+  - "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve"
+  - "GEOSITE,private,DIRECT"
+  - "GEOSITE,cn,DIRECT"
+  - "GEOIP,CN,DIRECT"
+  - "MATCH,PROXY"
